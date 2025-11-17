@@ -1,0 +1,90 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h1>Timetable</h1>
+
+    <p>
+        <a href="?view=normal&layout=table&showHours=1&showIndexes=0" class="btn btn-sm btn-outline-primary">Normal View</a>
+        <a href="?view=transposed&layout=table&showHours=1&showIndexes=1" class="btn btn-sm btn-outline-secondary">Transposed View</a>
+        <a href="?view={{ viewType }}&layout=flex&showHours={{ showHours ? 1 : 0 }}&showIndexes={{ showIndexes ? 1 : 0 }}" class="btn btn-sm btn-outline-dark">Flex Layout</a>
+    </p>
+
+    {% if viewType == 'normal' and layout == 'table' %}
+        <table class="table table-bordered table-striped align-middle" style="width:100%;">
+            <thead class="table-light">
+                <tr>
+                    {% if showIndexes %}<th>#</th>{% endif %}
+                    {% if showHours %}<th>Hour</th>{% endif %}
+                    {% for day in headers %}
+                        <th>{{ day }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for hour in hours %}
+                    <tr>
+                        {% if showIndexes %}<td>{{ loop.index }}</td>{% endif %}
+                        {% if showHours %}<td style="white-space:nowrap;">{{ hour }}</td>{% endif %}
+                        {% for day in headers %}
+                            <td class="{% if currentHourIndex is not null and currentDayIndex is not null and currentHourIndex == loop.parent.index0 and currentDayIndex == loop.index0 %}table-warning{% endif %}">
+                                {{ lessons[loop.parent.index0][loop.index0] }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elseif viewType == 'transposed' and layout == 'table' %}
+        <table class="table table-bordered table-striped align-middle" style="width:100%;">
+            <thead class="table-light">
+                <tr>
+                    <th>Day</th>
+                    {% for hour in hours %}
+                        <th>{% if showIndexes %}{{ loop.index }}{% else %}{{ hour }}{% endif %}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for day in headers %}
+                    <tr>
+                        <td>{{ day }}</td>
+                        {% for hour in hours %}
+                            <td class="{% if currentHourIndex is not null and currentDayIndex is not null and currentHourIndex == loop.index0 and currentDayIndex == loop.parent.index0 %}table-warning{% endif %}">
+                                {{ lessons[loop.index0][loop.parent.index0] }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="section-card">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                {% if viewType == 'normal' %}
+                    {% for hour in hours %}
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            {% if showIndexes %}<div style="width:40px; text-align:center;">{{ loop.index }}</div>{% endif %}
+                            {% if showHours %}<div style="width:100px; white-space:nowrap;">{{ hour }}</div>{% endif %}
+                            {% for day in headers %}
+                                <div class="section-card" style="padding:8px; flex:1; margin:0; border-radius:8px;">
+                                    {{ lessons[loop.parent.index0][loop.index0] }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% for day in headers %}
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <div style="width:100px;">{{ day }}</div>
+                            {% for hour in hours %}
+                                <div class="section-card" style="padding:8px; flex:1; margin:0; border-radius:8px;">
+                                    {{ lessons[loop.index0][loop.parent.index0] }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

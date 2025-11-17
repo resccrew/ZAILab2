@@ -1,0 +1,23 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h1>(CKEditor)</h1>
+
+    {% if session('status') %}
+        <p style="color: green;">{{ session('status') }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ route('editor.save') }}">
+        {{ csrf_field() }}
+        <textarea name="content" id="content" rows="12" style="width:100%"></textarea>
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    if (typeof CKEDITOR !== 'undefined') {
+        CKEDITOR.replace('content');
+    }
+</script>
+{% endblock %}

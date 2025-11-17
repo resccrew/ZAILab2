@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ subject }}</title>
+</head>
+<body>
+    <p><strong>Temat:</strong> {{ subject }}</p>
+    <p><strong>Od:</strong> {{ name }} &lt;{{ email }}&gt;</p>
+    <p><strong>Data:</strong> {{ created_at }}</p>
+    <hr>
+    <p>{{ message|nl2br }}</p>
+</body>
+</html>

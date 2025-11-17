@@ -1,0 +1,76 @@
+:root {
+  --primary: #ff5bce;
+  --text: #222;
+  --muted: #6c757d;
+  --border: #e5e7eb;
+  --bg: #f8f9fa;
+  --nav-offset: 72px; /* базовый отступ под fixed navbar */
+}
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+#map {
+    height: calc(100vh - var(--nav-offset));
+    width: 100%;
+}
+body {
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* Отступы для основного контента под fixed-top navbar */
+/* sticky navbar не перекрывает контент, поэтому общий отступ не нужен */
+main.container { padding-top: 0; }
+
+@media (min-width: 992px) {
+  :root { --nav-offset: 88px; }
+}
+
+/* Full-bleed helper для блоков, которым нужна ширина окна */
+.full-bleed {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* Слайдер на всю ширину и адаптивные изображения */
+.nivoSlider,
+.nivo-slider {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.nivoSlider img,
+.nivo-slider img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Простые карточки секций */
+.section-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* Галерея: сетка превью */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.gallery-grid img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}

@@ -1,0 +1,49 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <div class="section-card">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h3 m-0">Gallery</h1>
+            {% if session('status') %}
+                <span class="text-success">{{ session('status') }}</span>
+            {% endif %}
+        </div>
+
+        <form class="mb-3" method="post" action="{{ route('gallery.upload') }}" enctype="multipart/form-data">
+            {{ csrf_field() }}
+            <div class="input-group align-items-center">
+                <label class="btn btn-outline-secondary" for="imageInput">Choose File</label>
+                <input id="imageInput" class="d-none" type="file" name="image" accept="image/*" required />
+                <input id="fileName" class="form-control" type="text" value="No file chosen" readonly />
+                <button class="btn btn-primary" type="submit">Upload</button>
+            </div>
+        </form>
+
+        {% if images is not empty %}
+            <div class="gallery-grid">
+                {% for img in images %}
+                    <a href="{{ img.url }}" data-lightbox="gallery" data-title="{{ img.name }}">
+                        <img src="{{ img.url }}" alt="{{ img.name }}" />
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No images available. Upload the first one!</p>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const input = document.getElementById('imageInput');
+        const fileName = document.getElementById('fileName');
+        if (input && fileName) {
+            input.addEventListener('change', function (e) {
+                const name = e.target.files && e.target.files.length ? e.target.files[0].name : 'No file chosen';
+                fileName.value = name;
+            });
+        }
+    });
+</script>
+{% endblock %}

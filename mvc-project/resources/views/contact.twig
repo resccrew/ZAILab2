@@ -1,0 +1,74 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h1>(Contact)</h1>
+
+    {% if session('status') %}
+        <p style="color: green;">{{ session('status') }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ route('contact.send') }}" style="max-width:600px;">
+        {{ csrf_field() }}
+        <div>
+            <label>Name</label>
+            <input type="text" name="name" required />
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="email" name="email" required />
+        </div>
+        <div>
+            <label>Subject</label>
+            <input type="text" name="subject" required />
+        </div>
+        <div>
+            <label>Message</label>
+            <textarea name="message" rows="6" required></textarea>
+        </div>
+        <button type="submit">Send</button>
+    </form>
+
+    <h2>We are on the map</h2>
+    <div id="map"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const address = 'Drymały 39, Gorzów Wielkopolski';
+
+    const fallback = { lat: 52.73679, lon: 15.22878, zoom: 13 };
+
+    fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(address), {
+        headers: {
+
+        }
+    })
+    .then(r => r.json())
+    .then(results => {
+        const found = Array.isArray(results) && results.length > 0;
+        const lat = found ? parseFloat(results[0].lat) : fallback.lat;
+        const lon = found ? parseFloat(results[0].lon) : fallback.lon;
+        const zoom = found ? 17 : fallback.zoom;
+
+        const map = L.map('map').setView([lat, lon], zoom);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([lat, lon]).addTo(map)
+            .bindPopup(found ? address : 'Gorzów Wielkopolski (default)')
+            .openPopup();
+    })
+    .catch(() => {
+        const map = L.map('map').setView([fallback.lat, fallback.lon], fallback.zoom);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([fallback.lat, fallback.lon]).addTo(map)
+            .bindPopup('Gorzów Wielkopolski (default)')
+            .openPopup();
+    });
+</script>
+{% endblock %}

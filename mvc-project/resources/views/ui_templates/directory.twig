@@ -1,0 +1,31 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h3>Directory Content: <code>{{ path }}</code></h3>
+    <p>
+        Directories: {{ stats.dir_count }} |
+        Files: {{ stats.file_count }} ({{ stats.total_size }} MB)
+    </p>
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Permissions (r/w/x)</th>                        
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.is_dir ? '[DIR]' : '[FILE]' }}</td>
+                <td>{{ item.name }} {% if not item.is_dir %} ({{ item.type }}) {% endif %}</td>
+                <td>
+                    {{ item.permissions.read ? 'r' : '-' }}
+                    {{ item.permissions.write ? 'w' : '-' }}
+                    {{ item.permissions.exec ? 'x' : '-' }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h3>Email Access Preview</h3>
+    <p>This page demonstrates an email-style access notification.</p>
+
+    <ul>
+        <li><strong>User:</strong> {{ user.name }}</li>
+        <li><strong>Email:</strong> {{ user.email }}</li>
+        <li><strong>Role:</strong> {{ user.role }}</li>
+        <li><strong>Granted:</strong> {{ access.granted_at }}</li>
+    </ul>
+
+    <p>Features available:</p>
+    <ul>
+        {% for f in access.features %}
+            <li>{{ f }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

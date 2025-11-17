@@ -1,0 +1,30 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h1 class="mb-3">NivoSlider</h1>
+
+    <link rel="stylesheet" href="{{ asset('libs/nivoslider/themes/default/default.css') }}" />
+
+    <div class="slider-wrapper theme-default full-bleed">
+        <div id="slider" class="nivoSlider">
+            <img src="{{ asset('libs/nivoslider/demo/images/up.jpg') }}" alt="Up" title="Up" />
+            <img src="{{ asset('libs/nivoslider/demo/images/walle.jpg') }}" alt="WALL·E" title="WALL·E" />
+            <img src="{{ asset('libs/nivoslider/demo/images/toystory.jpg') }}" alt="Toy Story" title="Toy Story" />
+            <img src="{{ asset('libs/nivoslider/demo/images/nemo.jpg') }}" alt="Nemo" title="Nemo" />
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(function () {
+        $('#slider').nivoSlider({
+            effect: 'fade',
+            pauseTime: 3000,
+            animSpeed: 500,
+            controlNav: true,
+            directionNav: true
+        });
+    });
+</script>
+{% endblock %}

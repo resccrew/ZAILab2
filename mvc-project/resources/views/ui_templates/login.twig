@@ -1,0 +1,16 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <h3>Login Form</h3>
+    <form>
+        Email: <input type="email"><br>
+        Password: <input type="password"><br>
+        <button type="submit">Login</button>
+    </form>
+    <a href="#">Register</a> | <a href="#">Reset Password</a>
+
+    <hr>
+    <h3>User Information (Logout)</h3>
+    <p>You are logged in as: <strong>{{ user.name|default('Guest') }}</strong></p>
+    <a href="#">Logout</a>  
+{% endblock %}

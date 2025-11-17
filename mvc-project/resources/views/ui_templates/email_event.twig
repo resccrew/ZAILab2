@@ -1,0 +1,11 @@
+{% extends "layouts.base" %}
+
+{% block content %}
+    <p>Dear {{ name }} {{ surname }},</p>
+    <p>We remind you of the following event:</p>
+    <ul>
+        <li><strong>Event:</strong> {{ event_name }}</li>
+        <li><strong>Date:</strong> {{ event_date }}</li>
+        <li><strong>Location:</strong> {{ event_location }}</li>    
+    </ul>
+{% endblock %}
